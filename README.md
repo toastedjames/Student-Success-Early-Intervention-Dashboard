@@ -1,284 +1,75 @@
-# Student Success & Early Intervention Platform
+# React + TypeScript + Vite
 
-A web-based student success monitoring platform designed to help educational support programs identify at-risk students, monitor academic progress, and manage student interventions.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-The platform provides a centralized interface for tracking students across programs such as **Upward Bound** and **Talent Search**, allowing staff to identify students who may need additional academic or engagement support.
+Currently, two official plugins are available:
 
----
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Features
+## React Compiler
 
-### 📊 Dashboard
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- Monitor overall student metrics and program performance
-- View student risk distribution
-- Track attendance and academic progress
-- Identify high-risk students requiring attention
+## Expanding the ESLint configuration
 
-### 👨‍🎓 Student Management
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-- Search students by name
-- Filter students by program
-- Filter students by risk level
-- View GPA, attendance, grade level, and risk classification
-- Navigate to individual student profiles
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-### 📄 Student Profiles
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-- View detailed student information
-- Monitor academic performance and attendance
-- Review student risk levels
-- Track individual progress indicators
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-### 🚨 Intervention Management
-
-- Search interventions by student or intervention type
-- Filter interventions by priority
-- Filter interventions by status
-- Create new interventions using an interactive modal
-- Automatically update intervention summary metrics
-- Track intervention progress as:
-  - Open
-  - In Progress
-  - Resolved
-
-### 📈 Analytics
-
-- Student risk distribution
-- Attendance trends
-- Program comparison
-- GPA distribution
-- Intervention outcomes
-- Student performance summary metrics
-
----
-
-## Screenshots
-
-### Dashboard
-
-![Dashboard](./screenshots/dashboard.png)
-
-The dashboard provides a centralized overview of student performance, risk levels, attendance trends, and key program metrics.
-
----
-
-### Students
-
-![Students Page](./screenshots/students.png)
-
-Search and filter students by program and risk level.
-
----
-
-### Student Profile
-
-![Student Profile](./screenshots/student-profile.png)
-
-View detailed information about individual students, including academic performance, attendance, and risk indicators.
-
----
-
-### Interventions
-
-![Interventions Page](./screenshots/interventions.png)
-
-Track student support activities, intervention priority, status, and assigned staff.
-
----
-
-### Add Intervention
-
-![Add Intervention Modal](./screenshots/add-intervention.png)
-
-Create a new intervention using an interactive form. New interventions are dynamically added to the application state and summary metrics update automatically.
-
----
-
-### Analytics
-
-![Analytics Dashboard](./screenshots/analytics.png)
-
-Visualize student risk distribution, attendance trends, GPA distribution, program performance, and intervention outcomes.
-
----
-
-## Tech Stack
-
-### Frontend
-
-- React
-- TypeScript
-- Vite
-- React Router
-- Recharts
-- Lucide React
-- CSS
-
-### Backend Architecture
-
-The project includes a backend foundation prepared for future integration using:
-
-- FastAPI
-- SQLAlchemy
-- PostgreSQL
-- Pydantic
-
-> The current version uses mock data and React state. Persistent backend and database integration is planned for a future version.
-
----
-
-## Project Structure
-
-```text
-student-success-platform/
-│
-├── frontend/
-│   └── src/
-│       ├── components/
-│       │   ├── Header.tsx
-│       │   ├── Sidebar.tsx
-│       │   └── RiskBadge.tsx
-│       │
-│       ├── pages/
-│       │   ├── Dashboard.tsx
-│       │   ├── Students.tsx
-│       │   ├── StudentProfile.tsx
-│       │   ├── Interventions.tsx
-│       │   └── Analytics.tsx
-│       │
-│       ├── App.tsx
-│       └── index.css
-│
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── database.py
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   └── routers/
-│   │
-│   ├── requirements.txt
-│   └── .env
-│
-├── screenshots/
-│   ├── dashboard.png
-│   ├── students.png
-│   ├── student-profile.png
-│   ├── interventions.png
-│   ├── add-intervention.png
-│   └── analytics.png
-│
-└── README.md
 ```
 
----
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-## Installation
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-### Clone the repository
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-```bash
-git clone <your-repository-url>
-cd student-success-platform
 ```
-
-### Frontend Setup
-
-Navigate to the frontend directory:
-
-```bash
-cd frontend
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-The application will be available at:
-
-```text
-http://localhost:5173
-```
-
----
-
-## Application Workflow
-
-```text
-Dashboard
-    │
-    ├── View Program Metrics
-    │
-    ├── Students
-    │      │
-    │      ├── Search Students
-    │      ├── Filter by Program
-    │      ├── Filter by Risk Level
-    │      └── View Student Profile
-    │
-    ├── Interventions
-    │      │
-    │      ├── Search Interventions
-    │      ├── Filter by Priority
-    │      ├── Filter by Status
-    │      └── Create Intervention
-    │
-    └── Analytics
-           │
-           ├── Risk Distribution
-           ├── Attendance Trends
-           ├── Program Comparison
-           ├── GPA Distribution
-           └── Intervention Outcomes
-```
-
----
-
-## Key Engineering Features
-
-- Multi-page React application using React Router
-- Reusable UI components for navigation and risk classification
-- Dynamic student search and filtering
-- Individual student profile routing
-- Interactive intervention creation using React state
-- Dynamic intervention metrics
-- Responsive data visualization using Recharts
-- Scalable backend architecture prepared for REST API and database integration
-
----
-
-## Future Improvements
-
-- Connect FastAPI to PostgreSQL
-- Persist student and intervention records
-- Implement REST API integration
-- Add authentication and role-based access control
-- Support intervention editing and deletion
-- Implement automated student risk scoring
-- Add notifications for high-risk students
-- Add CSV import and export
-- Containerize the application using Docker
-- Deploy the platform to cloud infrastructure
-
----
-
-## Project Purpose
-
-This project demonstrates the development of a data-driven student support platform combining:
-
-- Academic performance monitoring
-- Student risk identification
-- Intervention management
-- Interactive data visualization
-- Responsive frontend workflows
-
-The goal is to provide educational support staff with a centralized system for identifying students who may benefit from additional support and monitoring the effectiveness of interventions.
